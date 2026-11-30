@@ -16,6 +16,12 @@ class DailyBackupFilesTest {
     }
 
     @Test
+    fun removesDuplicateDocumentsForToday() {
+        val documents = listOf("first", "duplicate")
+        assertEquals(listOf("duplicate"), backupsToDelete(documents, today) { dailyBackupName(today) })
+    }
+
+    @Test
     fun leavesManualBackupsAndUnrelatedFilesAlone() {
         val otherFiles = listOf(
             "kori_backup_1780880400000.json",

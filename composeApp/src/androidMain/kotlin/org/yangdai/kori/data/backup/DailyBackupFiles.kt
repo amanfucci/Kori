@@ -14,9 +14,7 @@ internal fun <T> backupsToDelete(
     today: LocalDate,
     nameOf: (T) -> String
 ): List<T> {
-    val todayName = dailyBackupName(today)
-    var foundToday = false
-    return documents.mapNotNull { document ->
+    val backups = documents.mapNotNull { document ->
         val name = nameOf(document)
         if (!name.startsWith(BACKUP_PREFIX) || !name.endsWith(".json")) return@mapNotNull null
         val date = try {
@@ -25,13 +23,10 @@ internal fun <T> backupsToDelete(
             return@mapNotNull null
         }
         if (dailyBackupName(date) != name) return@mapNotNull null
-        if (name == todayName && !foundToday) {
-            foundToday = true
-            return@mapNotNull null
-        }
         document to date
-    }.sortedByDescending { (_, date) -> if (date == today) LocalDate.MIN else date }
-        // Reserve one slot for today's existing or staged backup.
-        .drop(BACKUPS_TO_KEEP - 1)
-        .map { it.first }
+    }
+    val (todaysBackups, previousBackups) = backups.partition { it.second == today }
+    // Reserve one slot for today's existing or staged backup.
+    val expired = previousBackups.sortedByDescending { it.second }.drop(BACKUPS_TO_KEEP - 1)
+    return (expired + todaysBackups.drop(1)).map { it.first }
 }
