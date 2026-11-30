@@ -13,6 +13,9 @@ import org.yangdai.kori.data.local.entity.FolderEntity
 
 @Dao
 interface FolderDao {
+    @Query("SELECT * FROM folders")
+    suspend fun getFoldersForBackup(): List<FolderEntity>
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertFolder(folder: FolderEntity): Long
 

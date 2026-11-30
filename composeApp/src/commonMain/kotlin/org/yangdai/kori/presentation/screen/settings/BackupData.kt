@@ -1,14 +1,29 @@
 package org.yangdai.kori.presentation.screen.settings
 
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.Json
 import org.yangdai.kori.data.local.entity.FolderEntity
 import org.yangdai.kori.data.local.entity.NoteEntity
+import kotlin.io.encoding.Base64
 
 @Serializable
 data class BackupData(
     val notes: List<NoteEntity>,
     val folders: List<FolderEntity>
 )
+
+internal fun encodeBackupJson(notes: List<NoteEntity>, folders: List<FolderEntity>): String =
+    Json.encodeToString(
+        BackupData(
+            notes = notes.map {
+                it.copy(
+                    title = Base64.encode(it.title.encodeToByteArray()),
+                    content = Base64.encode(it.content.encodeToByteArray())
+                )
+            },
+            folders = folders.map { it.copy(name = Base64.encode(it.name.encodeToByteArray())) }
+        )
+    )
 
 private const val KEY = "OpenNoteBackupKey@COPYRIGHT-YANGSCODEHUB"
 

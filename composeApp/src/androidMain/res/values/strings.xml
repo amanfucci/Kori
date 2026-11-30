@@ -16,4 +16,11 @@
     <string name="widget_config_title">Widget Configuration</string>
     <string name="widget_font_size">Font Size</string>
     <string name="widget_max_lines">Max Lines per Note</string>
+    <string name="daily_backup">Automatic daily backups</string>
+    <string name="daily_backup_description">Choose a writable folder for up to seven daily JSON backups.</string>
+    <string name="daily_backup_folder">Backup folder: %1$s</string>
+    <string name="daily_backup_choose_folder">Choose folder</string>
+    <string name="daily_backup_turn_off">Turn off</string>
+    <string name="daily_backup_failed">Last backup failed. Check or change the backup folder.</string>
+    <string name="daily_backup_update_failed">Could not update automatic backups. Try again or choose a different folder.</string>
 </resources>

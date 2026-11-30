@@ -58,6 +58,14 @@ Kori is packed with features designed to enhance your productivity and creativit
 
 - **Accept Shared Text:** The app can directly receive text shared from other applications and
   create a new note with it.
+- **Automatic Daily Backups (Android).** In **Settings → Data → Automatic daily backups**, choose
+  a writable folder. Kori keeps up to seven dated JSON backups in that folder and replaces the oldest
+  when it needs room. Android can delay background work. To recover notes and folders, use
+  **Restore** with any `kori_daily_backup_YYYY-MM-DD.json` file. These backups include
+  templates and trashed notes. Attachment files, note history, and app settings are outside the JSON
+  backup. Turning the feature off leaves the backups on disk. Use a dedicated folder per device
+  and leave the `kori_daily_backup_` filenames for Kori to manage.
+
 - **Directly Open Documents:** The app can be selected as handler for various text document types (
   such as .txt, .md, and .html), allowing them to be opened directly and converted into notes.
 - **Export Options:** Notes can be exported in various formats, including TXT, Markdown, PDF, and
