@@ -19,7 +19,7 @@ and Android test builds. Upstream store listings and releases distribute upstrea
 
 ## Fork status
 
-This branch contains the Android daily backup implementation and its debug build workflow.
+This branch records the original Android daily backup implementation and its debug build workflow. The feature is integrated into the fork’s [default branch](https://github.com/amanfucci/Kori/tree/master). See [fork releases](https://github.com/amanfucci/Kori/releases) for current builds.
 The feature corresponds to [upstream issue #85](https://github.com/YangDai2003/Kori/issues/85).
 See the [comparison with upstream](https://github.com/YangDai2003/Kori/compare/master...amanfucci:feature/daily-android-backups)
 for the code changes.
@@ -46,8 +46,8 @@ Existing manual backup and Open Note import options remain available.
 
 The feature branch includes a GitHub Actions workflow that runs Android unit tests for retention
 and JSON compatibility, builds the universal debug APK, and uploads it as an artifact.
-[Download the debug APK](https://github.com/amanfucci/Kori/actions/runs/46463046284/artifacts/15398948450)
-or inspect the [successful build](https://github.com/amanfucci/Kori/actions/runs/46463046284).
+[Download the debug APK](https://github.com/amanfucci/Kori/actions/runs/47068138571/artifacts/15701666115)
+or inspect the [successful build](https://github.com/amanfucci/Kori/actions/runs/47068138571).
 Background scheduling and restore through the Android UI still need on-device verification.
 
 ## AI use
