@@ -86,6 +86,8 @@ fun DataPane(mainViewModel: MainViewModel) {
             }
         )
 
+        DailyBackupSetting()
+
         DetailPaneItem(
             modifier = Modifier.padding(bottom = 8.dp),
             title = stringResource(Res.string.restore_from_backup),
@@ -155,3 +157,6 @@ fun DataPane(mainViewModel: MainViewModel) {
             onConfirm = { mainViewModel.resetDatabase() }
         )
 }
+
+@Composable
+internal expect fun DailyBackupSetting()

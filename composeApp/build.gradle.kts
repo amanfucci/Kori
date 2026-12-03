@@ -63,6 +63,7 @@ kotlin {
             implementation(libs.androidx.glance)
             implementation(libs.androidx.glance.appwidget)
             implementation(libs.androidx.webkit)
+            implementation(libs.androidx.work.runtime)
         }
         commonMain.dependencies {
             implementation("org.jetbrains.compose.material:material-icons-extended:1.7.3")
@@ -99,6 +100,11 @@ kotlin {
         commonTest.dependencies {
             implementation(kotlin("test"))
             implementation(libs.ui.test)
+        }
+        val androidUnitTest by getting {
+            dependencies {
+                implementation(kotlin("test-junit"))
+            }
         }
         iosMain.dependencies {}
         jvmMain.dependencies {

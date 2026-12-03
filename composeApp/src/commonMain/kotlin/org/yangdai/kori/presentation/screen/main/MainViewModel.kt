@@ -57,6 +57,7 @@ import org.yangdai.kori.presentation.screen.settings.SecurityPaneState
 import org.yangdai.kori.presentation.screen.settings.StylePaneState
 import org.yangdai.kori.presentation.screen.settings.TemplatePaneState
 import org.yangdai.kori.presentation.screen.settings.decryptBackupDataWithCompatibility
+import org.yangdai.kori.presentation.screen.settings.encodeBackupJson
 import org.yangdai.kori.presentation.util.Constants
 import org.yangdai.kori.presentation.util.SampleMarkdownNote
 import org.yangdai.kori.presentation.util.SampleTodoNote
@@ -496,23 +497,11 @@ class MainViewModel(
             _dataActionState.value = DataActionState(infinite = true, progress = 0f)
             delay(300L.milliseconds)
             runCatching {
-                val notes = async {
-                    (noteRepository.getAllNotes().firstOrNull() ?: emptyList())
-                        .map {
-                            it.copy(
-                                title = Base64.encode(it.title.encodeToByteArray()),
-                                content = Base64.encode(it.content.encodeToByteArray())
-                            )
-                        }
-                }
+                val notes = async { noteRepository.getAllNotes().firstOrNull().orEmpty() }
                 val folders = async {
-                    (folderRepository.getFoldersWithNoteCounts().firstOrNull() ?: emptyList())
-                        .map {
-                            it.folder.copy(name = Base64.encode(it.folder.name.encodeToByteArray()))
-                        }
+                    folderRepository.getFoldersWithNoteCounts().firstOrNull().orEmpty().map { it.folder }
                 }
-                val backupData = BackupData(notes.await(), folders.await())
-                val jsonString = Json.encodeToString(backupData)
+                val jsonString = encodeBackupJson(notes.await(), folders.await())
                 _dataActionState.update { it.copy(progress = 1f) }
                 delay(300L.milliseconds)
                 withContext(Dispatchers.Main) {

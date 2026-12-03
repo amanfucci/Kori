@@ -19,7 +19,7 @@ and Android test builds. Upstream store listings and releases distribute upstrea
 
 ## Fork status
 
-The default branch documents the fork. The Android daily backup implementation and its debug build workflow are on the [feature branch](https://github.com/amanfucci/Kori/tree/feature/daily-android-backups).
+This branch contains the Android daily backup implementation and its debug build workflow.
 The feature corresponds to [upstream issue #85](https://github.com/YangDai2003/Kori/issues/85).
 See the [comparison with upstream](https://github.com/YangDai2003/Kori/compare/master...amanfucci:feature/daily-android-backups)
 for the code changes.

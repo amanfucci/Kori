@@ -11,6 +11,9 @@ import org.yangdai.kori.data.local.entity.NoteEntity
 
 @Dao
 interface NoteDao {
+    @Query("SELECT * FROM notes")
+    suspend fun getNotesForBackup(): List<NoteEntity>
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertNote(note: NoteEntity): Long
 
