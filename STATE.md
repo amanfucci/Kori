@@ -1,11 +1,9 @@
 # Implementation state
 
-Recorded 2026-12-03. This copy describes `feature/daily-android-backups`. The branch head reviewed before the handoff commit was `2e602a87dfe26c641314e3698cee2224dac8f645`. Use `git rev-parse HEAD` for the live head. The common upstream base was `bca6471cbcfaa6550793369f8ba291c3a7d94eb0`.
+The default branch integration includes [daily backup development](https://github.com/amanfucci/Kori/commit/c1dedfd4fd12f4b614fb0b73ca4203b0cbc0db3d) and carries the Android debug workflow. The common upstream base was [bca6471](https://github.com/amanfucci/Kori/commit/bca6471cbcfaa6550793369f8ba291c3a7d94eb0). Use `git rev-parse HEAD` for the live head.
 
 ## Established facts
 
-- The fork had two remote branches at review time. `master` contains the fork README and shared upstream code. `feature/daily-android-backups` contains the Android implementation and workflow.
-- On this branch, the Android daily backup implementation is present.
 - Relevant feature commits are `3e216c41` for implementation, `fef6175a` for duplicate rotation, `7ff9966f` for the workflow, and `14b22b10` for SDK provisioning. README commits were `968b05ed` on master and `2e602a87` on the feature branch. [Feature comparison](https://github.com/YangDai2003/Kori/compare/master...amanfucci:feature/daily-android-backups)
 - Actions run [46463046284](https://github.com/amanfucci/Kori/actions/runs/46463046284) ran Android unit tests and built the universal debug APK for `14b22b10`. Run [47068138571](https://github.com/amanfucci/Kori/actions/runs/47068138571) succeeded for `2e602a87` and published [artifact 15701666115](https://github.com/amanfucci/Kori/actions/runs/47068138571/artifacts/15701666115).
 

@@ -136,8 +136,8 @@ android {
         applicationId = "org.yangdai.kori"
         minSdk = 29
         targetSdk = 36
-        versionCode = 118
-        versionName = "1.1.8"
+        versionCode = 120
+        versionName = "1.2.0"
     }
     splits {
         abi {
@@ -286,7 +286,7 @@ compose.desktop {
                 TargetFormat.Rpm
             )
             packageName = "Kori"
-            packageVersion = "1.1.8"
+            packageVersion = "1.2.0"
             description = "Compose Multiplatform App"
             licenseFile.set(rootProject.file("LICENSE.txt"))
         }

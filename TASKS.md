@@ -2,7 +2,7 @@
 
 ## P1 · Verify the Android feature on-device
 
-Use a feature-branch build and disposable test notes and folders. A debug APK can require a clean test installation because Android enforces signing identity for updates.
+Use a fork preview build and disposable test notes and folders. A debug APK can require a clean test installation because Android enforces signing identity for updates.
 
 - [ ] Select a local writable folder. Observe a dated JSON file and a subsequent background run after app exit or reboot. Check that the selected folder persists and report any scheduling delay.
 - [ ] Seed more than seven dated backups with fixture data and include unrelated and manual backup files. Verify the retained set contains the newest six prior dates plus today's file and that manual and unrelated files survive. Retry the same date and verify a single daily file remains.
@@ -17,4 +17,3 @@ Use a feature-branch build and disposable test notes and folders. A debug APK ca
 
 - Which Android document providers should be supported beyond a local folder? Define the matrix from actual user needs and record observed results.
 - Is desktop or iOS scheduling desired? Treat platform timing and permission behavior as open questions.
-- When should the feature be integrated into fork `master`? Record the maintainer's decision and adjust README and state when it happens.
