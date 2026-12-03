@@ -1,0 +1,42 @@
+name: Publish verified Android fork preview
+
+on:
+  push:
+    branches: ['release-tools/v1.2.0-preview.1']
+
+permissions:
+  actions: read
+  contents: write
+
+jobs:
+  publish:
+    if: github.repository == 'amanfucci/Kori'
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RELEASE_TAG: 'v1.2.0-preview.1'
+      RELEASE_COMMIT: 'f00badaaaca3c7866f933b9bb396d7eaeeae05d1'
+      BUILD_RUN: '47124963981'
+      APK_SHA256: '7824580ac3674d776c5aeba41ff5dcf68ec7c376814a52a0b2869846be1f960f'
+    steps:
+      - name: Confirm exact source, CI result and draft release
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$RELEASE_TAG" --jq .object.sha | grep -Fx "$RELEASE_COMMIT"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$BUILD_RUN" |
+            jq -e --arg sha "$RELEASE_COMMIT" '.head_sha == $sha and .conclusion == "success"'
+          gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --json isDraft,isPrerelease,assets |
+            jq -e '.isDraft and .isPrerelease and (.assets | length == 0)'
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: '47124963981'
+          name: kori-universal-debug
+          path: preview-apk
+      - name: Check APK digest, attach verified artifact and publish
+        run: |
+          set -euo pipefail
+          cd preview-apk
+          echo "$APK_SHA256  Kori-android-universal-1.2.0-debug.apk" | sha256sum --check
+          gh release upload "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" 'Kori-android-universal-1.2.0-debug.apk'
+          gh release edit "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --draft=false
