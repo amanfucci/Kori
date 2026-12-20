@@ -17,6 +17,8 @@
 [Open Note](https://github.com/YangDai2003/OpenNote-Compose). This fork maintains its own changes
 and Android test builds. Upstream store listings and releases distribute upstream Kori.
 
+Alessandro Manfucci co-authored the fork’s Android daily backup changes. [@amanfucci](https://github.com/amanfucci)
+
 ## Fork status
 
 The default branch contains the Android daily backup implementation and its debug build workflow.
